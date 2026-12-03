@@ -28,7 +28,15 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 
 ---
 
-## 3. Kubernetes at scale (P&G via LTIMindtree)
+## 3. Event-driven SRE agents (AT&T)
+
+**Problem.** Observability alerts needed a person to pick them up, look around and decide what to do.
+
+**What I built.** SRE agents driven by events. Application Insights alerts land on Azure Service Bus, and Functions, Container Apps and Logic Apps run the checks and logic for each one. We are now moving that orchestration into Azure AI Foundry.
+
+---
+
+## 4. Kubernetes at scale (P&G via LTIMindtree)
 
 **Starting point (2020).** Two public clusters in the China region.
 
@@ -44,7 +52,7 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 
 ---
 
-## 4. HKAIVERSE platform (freelance architect)
+## 5. HKAIVERSE platform (freelance architect)
 
 **Idea.** A company where all the engineering is AI automation: AI agents work alongside the team on enrollment, support, invoicing, recruiting and marketing.
 
@@ -61,6 +69,6 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 
 ---
 
-## 5. Adaptive Systems Framework (personal proof of concept)
+## 6. Adaptive Systems Framework (personal proof of concept)
 
 A loop: goal → evidence → grounded gap reading → recommended next step → result and feedback. Recommendations stay advisory, and people make hiring and capability decisions. This is a proof of concept, not a production product.

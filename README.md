@@ -6,7 +6,7 @@
 
 I build AI automation for businesses, and I start with the architecture.
 
-[Portfolio](https://hemanth-kumar-engineering.hkaiverse.chatgpt.site) · [LinkedIn](https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/) · [Email](mailto:hemanthkyadav07@gmail.com) · [Resume (PDF)](resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf)
+[Portfolio](https://hkaiverse-ai.github.io/hemanth-portfolio/) · [LinkedIn](https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/) · [Email](mailto:hemanthkyadav07@gmail.com) · [Resume (PDF)](resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf)
 
 Florida, USA · Open to relocation
 
@@ -34,6 +34,7 @@ The way I work is simple: understand the business problem, design the architectu
 ### AT&T · GenAI SRE Infrastructure Engineer · 2025–present
 - **Supplier asset recovery.** Network equipment such as fiber optic gear came back from suppliers in bulk FedEx returns with no tracking and sat at regional sites. I built agents that match pallet numbers to find it and start recovery.
 - **Agent Hub.** An App Service app that gives business leaders one view of their overall agentic investment: every agent we run, who owns it and what it is doing.
+- **Event-driven SRE agents.** Application Insights alerts flow over Service Bus to Functions, Container Apps and Logic Apps; that orchestration is now moving into Azure AI Foundry.
 - **Central Azure AI Foundry.** I onboard application teams to one shared Foundry orchestrator and Azure OpenAI instead of each team running its own.
 - **Secure releases.** Images are scanned at build and promoted unchanged to production, pipelines use OIDC instead of stored secrets, and agent services fail over to a second region.
 
