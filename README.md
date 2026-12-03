@@ -44,10 +44,12 @@ The way I work is simple: understand the business problem, design the architectu
 - On call for production, P1 incidents and postmortems; GPU and HPC clusters including NVIDIA H100/B200 and AMD MI325X.
 
 ### HKAIVERSE · Freelance AI Solutions Architect · 2026–present
-- Architected a platform where all the engineering is AI automation. AI agents work alongside the team on enrollment, support, invoicing, recruiting and marketing.
+- Architected an AI automation platform on Azure where agents work alongside the team on enrollment, support, invoicing, recruiting and marketing: FastAPI services on Container Apps, Azure OpenAI and Azure AI Foundry models, Cosmos DB, Entra ID.
 - 50+ agents, each with limits on what it can do alone, points where a person has to approve, and an audit trail. Agents reach data only through an MCP gateway.
-- Production has no public endpoint: internal Container Apps in a VNet, private endpoints to data services, learner AI kept in India, and gated releases.
-- AI voice interviews for about 300 students from two colleges in 3 to 4 hours.
+- The multi-tenant ASF engine reads evidence, writes grounded gap readings and plans next steps, with OIDC tenant isolation and per-tenant spend caps.
+- Model routing keeps learner data on India-region Azure OpenAI; evaluation suites gate every model and prompt change.
+- Production has no public endpoint: internal Container Apps in a VNet, private endpoints to data services, and gated releases.
+- Voice interview agents screened about 300 students from two colleges in 3 to 4 hours.
 
 ### Adaptive Systems Framework (personal proof of concept)
 A loop that connects a goal, evidence, a grounded gap reading, a recommended next step and the result. Recommendations stay advisory; people make the decisions.
@@ -83,7 +85,7 @@ flowchart TB
 ## Skills
 
 **Cloud and platform:** Azure (AKS, Container Apps, App Service, Functions, Cosmos DB, Key Vault, Private Link), AWS (EKS), GCP (GKE), Terraform, Bicep, GitHub Actions, ArgoCD, FluxCD
-**AI:** Azure OpenAI, Azure AI Foundry, MCP, LangGraph, RAG, Azure AI Search, LLM evaluation, ElevenLabs voice agents
+**AI:** Azure OpenAI (GPT-4o, GPT-4.1-mini), Azure AI Foundry, MCP, LangGraph, RAG, Azure AI Search, LLM evaluation, model routing, voice agents
 **Reliability and security:** SLOs, on-call, incident response, postmortems, failover, Prometheus, Grafana, OpenTelemetry, Kyverno, OPA Gatekeeper, Wiz
 **Languages:** Python, TypeScript, Bash, PowerShell
 

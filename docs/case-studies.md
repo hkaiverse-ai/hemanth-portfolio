@@ -52,10 +52,12 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 - 50+ agents, each with limits on what it can do alone, points where a person has to approve, and an audit trail.
 - Agents reach data only through an MCP gateway with an approved tool list.
 - Release gates run evaluation suites against each model and prompt version.
+- The multi-tenant ASF engine reads evidence, writes grounded gap readings and plans next steps, with OIDC tenant isolation and per-tenant spend caps.
+- Model routing keeps learner data on India-region Azure OpenAI deployments (GPT-4o, GPT-4.1-mini).
 - Production has no public endpoint: internal Container Apps in a Central India VNet behind a Cloudflare tunnel, private endpoints to Cosmos DB, Key Vault and Azure OpenAI, and learner AI calls kept in India.
-- Business systems: a read-only Dynamics 365 connector that never pulls personal fields, secure banking and payment integrations, ElevenLabs voice agents.
+- Business systems: a read-only Dynamics 365 connector that never pulls personal fields, secure banking and payment integrations, and voice interview agents.
 
-**Result.** AI voice interviews for about 300 students from two colleges in 3 to 4 hours.
+**Result.** Voice interview agents screened about 300 students from two colleges in 3 to 4 hours.
 
 ---
 

@@ -3,169 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hemanth Kumar Dannaboyina | SRE, Cloud Platforms and AI Automation</title>
-<meta name="description" content="Hemanth Kumar Dannaboyina builds AI automation for businesses on secure, production-grade cloud platforms. 8+ years across Azure, AWS and GCP.">
+<title>Hemanth Kumar Dannaboyina · SRE, Cloud Platforms and AI Automation</title>
+<meta name="description" content="I build AI automation for businesses on secure, production-grade cloud platforms. 8+ years across Azure, AWS and GCP.">
+<meta property="og:title" content="Hemanth Kumar Dannaboyina · SRE, Cloud Platforms and AI Automation">
+<meta property="og:description" content="I build AI automation for businesses, and I start with the architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d1117; --panel: #161b22; --line: #2a313c; --text: #e6edf3;
-    --muted: #9aa4af; --accent: #58a6ff; --accent2: #3fb950;
+    --bg: #fbfaf7; --ink: #14161a; --muted: #5d6470; --line: #e6e2d9; --card: #ffffff;
+    --accent: #1f5eff; --accent-soft: #e8efff; --ok: #0f7b4f; --dark: #0f1420;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         background: var(--bg); color: var(--text); line-height: 1.6; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  nav { position: sticky; top: 0; background: rgba(13,17,23,.92); backdrop-filter: blur(6px);
-        border-bottom: 1px solid var(--line); z-index: 10; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-  nav .brand { font-weight: 700; color: var(--text); }
-  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; font-size: 14px; }
-  header { padding: 72px 0 40px; }
-  header h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 8px; line-height: 1.15; }
-  header .role { color: var(--muted); font-size: 18px; margin: 0 0 20px; }
-  header .lead { font-size: 20px; max-width: 680px; margin: 0 0 28px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(251,250,247,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+  nav .brand span { color: var(--accent); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; font-weight: 500; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+  .hero { padding: 80px 0 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 18px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: 19px; color: #2b3038; max-width: 600px; margin: 0 0 28px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line);
-         color: var(--text); font-size: 15px; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
-  .btn:hover { text-decoration: none; border-color: var(--accent); }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 24px; margin: 0 0 20px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .stat b { display: block; font-size: 26px; color: var(--accent2); }
+  .btn { padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn:hover { text-decoration: none; border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .now { background: var(--dark); color: #e9edf5; border-radius: 18px; padding: 26px; box-shadow: 0 20px 50px -25px rgba(15,20,32,.6); }
+  .now .mono { color: #8f9ab0; }
+  .now ul { list-style: none; padding: 0; margin: 14px 0 0; }
+  .now li { padding: 12px 0; border-top: 1px solid #263044; font-size: 15px; }
+  .now li:first-child { border-top: 0; }
+  .now b { color: #fff; display: block; font-size: 15px; }
+  .now span { color: #a9b3c6; font-size: 14px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .stat { padding: 22px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
   .stat span { color: var(--muted); font-size: 14px; }
-  .job { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 14px; }
-  .job h3 { margin: 0; font-size: 18px; }
-  .job .meta { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
-  .job ul { margin: 0; padding-left: 20px; }
-  .job li { margin-bottom: 6px; }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
-  .step { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  .step b { display: block; color: var(--accent); margin-bottom: 4px; }
-  .step span { color: var(--muted); font-size: 14px; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 15px; }
-  .skills b { display: block; margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; }
-  td, th { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
-  footer { padding: 30px 0 50px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
-  @media (max-width: 640px) { nav ul { display: none; } header { padding-top: 48px; } }
+
+  section { padding: 72px 0 0; }
+  section h2 { font-size: 32px; letter-spacing: -.02em; margin: 8px 0 28px; }
+
+  .arch { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .arch svg { width: 100%; height: auto; display: block; }
+  .principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
+  .principles div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14px; color: var(--muted); }
+  .principles b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+
+  .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
+  .case .tag { align-self: flex-start; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+  .case h3 { margin: 12px 0 10px; font-size: 20px; letter-spacing: -.01em; }
+  .case dl { margin: 0; font-size: 15px; }
+  .case dt { font-weight: 600; margin-top: 10px; }
+  .case dd { margin: 2px 0 0; color: #3a404a; }
+  .case .result { margin-top: auto; padding-top: 14px; color: var(--ok); font-weight: 600; font-size: 15px; }
+
+  .timeline { border-left: 2px solid var(--line); margin-left: 8px; }
+  .role { position: relative; padding: 0 0 30px 28px; }
+  .role::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .role h3 { margin: 0; font-size: 18px; }
+  .role .meta { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+  .role ul { margin: 0; padding-left: 18px; color: #2f343c; }
+  .role li { margin-bottom: 4px; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .skills b { display: block; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { background: #f3f1ec; border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13px; }
+
+  .resume { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .resume div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .resume b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .resume p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+
+  .contact { margin: 72px 0 0; background: var(--dark); color: #e9edf5; border-radius: 20px; padding: 44px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; color: #fff; }
+  .contact p { margin: 0; color: #a9b3c6; }
+  .contact .btn { background: #fff; color: var(--ink); border: 0; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .principles { grid-template-columns: 1fr 1fr; }
+    .cases, .skills, .resume { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
 </style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Hemanth Kumar</a>
+    <a class="brand" href="#top">Hemanth<span>.</span></a>
     <ul>
-      <li><a href="#work">Work</a></li>
       <li><a href="#approach">Approach</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#resume">Resume</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <main class="wrap" id="top">
-<header>
-  <h1>Hemanth Kumar Dannaboyina</h1>
-  <p class="role">Site Reliability · Cloud Platforms · AI Automation</p>
-  <p class="lead">I build AI automation for businesses, and I start with the architecture. I find the manual work worth automating, design how the agents will be secured, connected, monitored and paid for, then ship and run them in production.</p>
-  <div class="btns">
-    <a class="btn primary" href="resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf">Download resume</a>
-    <a class="btn" href="https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/">LinkedIn</a>
-    <a class="btn" href="mailto:hemanthkyadav07@gmail.com">Email me</a>
+  <div class="hero">
+    <div>
+      <div class="mono">SRE · Cloud Platforms · AI Automation</div>
+      <h1>I build AI automation, <em>architecture first.</em></h1>
+      <p class="lead">I'm Hemanth Kumar Dannaboyina. I work with business teams to find the manual work worth automating, design how the agents will be secured, connected, monitored and paid for, then ship and run them in production. 8+ years across Azure, AWS and GCP.</p>
+      <div class="btns">
+        <a class="btn primary" href="resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf">Download resume</a>
+        <a class="btn" href="#work">See the work</a>
+        <a class="btn" href="https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/">LinkedIn</a>
+      </div>
+    </div>
+    <aside class="now">
+      <div class="mono">Right now</div>
+      <ul>
+        <li><b>AT&amp;T · GenAI SRE Infrastructure Engineer</b><span>AI agents for business teams, and the Azure platform they run on</span></li>
+        <li><b>HKAIVERSE · Freelance AI Solutions Architect</b><span>A platform where all the engineering is AI automation</span></li>
+        <li><b>Open to</b><span>Senior SRE, AI platform and forward-deployed roles · Florida, open to relocation</span></li>
+      </ul>
+    </aside>
   </div>
-</header>
 
-<section aria-label="At a glance">
   <div class="stats">
-    <div class="stat"><b>8+ years</b><span>Cloud and infrastructure engineering on Azure, AWS and GCP</span></div>
-    <div class="stat"><b>150+ clusters</b><span>AKS, EKS and GKE at P&amp;G, grown from 2</span></div>
-    <div class="stat"><b>200+ teams</b><span>Using Launchpad, the self-service platform I built</span></div>
-    <div class="stat"><b>15–20 FTEs</b><span>Manual work taken over by AI agents across an AT&amp;T program</span></div>
-  </div>
-</section>
-
-<section id="work">
-  <h2>Selected work</h2>
-
-  <div class="job">
-    <h3>GenAI SRE Infrastructure Engineer · AT&amp;T</h3>
-    <p class="meta">June 2025 – present · Dallas, TX</p>
-    <ul>
-      <li><b>Supplier asset recovery.</b> Network equipment such as fiber optic gear came back from suppliers in bulk FedEx returns with no tracking and sat at regional sites. I built agents that match pallet numbers to find it and start recovery.</li>
-      <li><b>Agent Hub.</b> One view for business leaders of their overall agentic investment: every agent we run, who owns it and what it is doing.</li>
-      <li><b>Central Azure AI Foundry.</b> I onboard application teams to one shared Foundry orchestrator and Azure OpenAI instead of each team running its own.</li>
-      <li><b>Secure releases.</b> Images scanned at build and promoted unchanged to production, OIDC instead of stored secrets, and automatic failover to a second region.</li>
-    </ul>
+    <div class="stat"><b>8+ yrs</b><span>Cloud and infrastructure</span></div>
+    <div class="stat"><b>2 → 150+</b><span>Kubernetes clusters at P&amp;G</span></div>
+    <div class="stat"><b>200+</b><span>Teams on Launchpad</span></div>
+    <div class="stat"><b>15–20</b><span>FTEs of manual work taken over by agents</span></div>
   </div>
 
-  <div class="job">
-    <h3>SRE / Kubernetes Platform Engineer · Procter &amp; Gamble (via LTIMindtree)</h3>
-    <p class="meta">September 2020 – June 2025 · Cincinnati, OH</p>
-    <ul>
-      <li>Started with 2 public clusters in the China region, onboarded about 50 by hand, then moved cluster builds to Terraform and Launchpad.</li>
-      <li>Upgraded clusters by hand from v1.14 to v1.25, then automated upgrades with PowerShell runbooks in Azure Automation. Later rounds reached v1.32 with no customer-facing incidents.</li>
-      <li>Private clusters with Private Link, Wiz with Kyverno and OPA Gatekeeper, and Velero backups before AKS had backup built in.</li>
-      <li>On call for production, P1 incidents and postmortems. GPU and HPC clusters including NVIDIA H100/B200 and AMD MI325X.</li>
-    </ul>
+  <section id="approach">
+    <div class="mono">How I work</div>
+    <h2>Architecture first, then the agent</h2>
+    <div class="arch">
+      <svg viewBox="0 0 1000 300" role="img" aria-label="Application teams connect through an MCP gateway to a central AI Foundry and Azure OpenAI, inside a private network with monitoring and cost controls">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/></marker>
+        </defs>
+        <rect x="270" y="20" width="700" height="200" rx="16" fill="#f5f8ff" stroke="#c9d6ff" stroke-dasharray="6 5"/>
+        <text x="290" y="46" font-family="Inter" font-size="13" fill="#1f5eff" font-weight="600">Private network · no public endpoint</text>
+        <g font-family="Inter" font-size="14" fill="#14161a" font-weight="600">
+          <rect x="20" y="60" width="180" height="40" rx="10" fill="#fff" stroke="#e6e2d9"/><text x="40" y="85">Business app</text>
+          <rect x="20" y="115" width="180" height="40" rx="10" fill="#fff" stroke="#e6e2d9"/><text x="40" y="140">Business app</text>
+          <rect x="20" y="170" width="180" height="40" rx="10" fill="#fff" stroke="#e6e2d9"/><text x="40" y="195">AI agent</text>
+          <rect x="300" y="100" width="180" height="70" rx="12" fill="#fff" stroke="#14161a"/><text x="322" y="130">MCP gateway</text>
+          <text x="322" y="152" font-weight="400" font-size="12" fill="#5d6470">approved tools · audit</text>
+          <rect x="540" y="100" width="190" height="70" rx="12" fill="#14161a"/><text x="560" y="130" fill="#fff">Central AI Foundry</text>
+          <text x="560" y="152" font-weight="400" font-size="12" fill="#a9b3c6">one shared orchestrator</text>
+          <rect x="790" y="70" width="160" height="50" rx="12" fill="#fff" stroke="#e6e2d9"/><text x="810" y="100">Azure OpenAI</text>
+          <rect x="790" y="150" width="160" height="50" rx="12" fill="#fff" stroke="#e6e2d9"/><text x="810" y="180">Business data</text>
+          <rect x="300" y="240" width="650" height="44" rx="12" fill="#e9f6ef" stroke="#b9e2cb"/><text x="320" y="267" fill="#0f7b4f">Monitoring · alerts · token budgets · kill switches · evaluations before release</text>
+        </g>
+        <g stroke="#5d6470" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+          <path d="M200,80 C250,80 250,125 298,128"/>
+          <path d="M200,135 L298,135"/>
+          <path d="M200,190 C250,190 250,145 298,142"/>
+          <path d="M480,135 L538,135"/>
+          <path d="M730,125 L788,98"/>
+          <path d="M730,145 L788,172"/>
+        </g>
+      </svg>
+    </div>
+    <div class="principles">
+      <div><b>1. The problem</b>Find the manual work worth automating, with the business team.</div>
+      <div><b>2. The design</b>How it signs in, what data it can reach, how it fails, what it costs.</div>
+      <div><b>3. The agent</b>Versioned prompts, grounding checks, evaluations, fallback models.</div>
+      <div><b>4. The release</b>Scanned image, gated release, rollback, no stored secrets.</div>
+      <div><b>5. The run</b>On-call, alerts, budgets and postmortems after go-live.</div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="mono">Selected work</div>
+    <h2>Problems I've solved</h2>
+    <div class="cases">
+      <article class="case">
+        <span class="tag">AT&amp;T</span>
+        <h3>Supplier asset recovery</h3>
+        <dl>
+          <dt>Problem</dt><dd>Network equipment such as fiber optic gear came back from suppliers in bulk FedEx returns with no tracking and sat at regional sites.</dd>
+          <dt>What I built</dt><dd>AI agents that match pallet numbers, find where the equipment is stuck, and start recovery.</dd>
+        </dl>
+        <div class="result">Part of an org-wide asset recovery program</div>
+      </article>
+      <article class="case">
+        <span class="tag">AT&amp;T</span>
+        <h3>Agent Hub and a central AI Foundry</h3>
+        <dl>
+          <dt>Problem</dt><dd>No single view of the agents being built, and every team setting up its own model access.</dd>
+          <dt>What I built</dt><dd>Agent Hub, one view of the overall agentic investment, and onboarding of application teams to one shared Foundry and Azure OpenAI.</dd>
+        </dl>
+        <div class="result">15–20 FTEs of manual work taken over across the program</div>
+      </article>
+      <article class="case">
+        <span class="tag">Procter &amp; Gamble</span>
+        <h3>Kubernetes from 2 clusters to 150+</h3>
+        <dl>
+          <dt>Problem</dt><dd>Clusters built and upgraded by hand, starting from 2 public clusters in the China region.</dd>
+          <dt>What I built</dt><dd>Terraform and Launchpad for cluster builds, PowerShell upgrade runbooks wired to Service Bus and Application Insights, private clusters, Velero backups.</dd>
+        </dl>
+        <div class="result">v1.14 → v1.32 with no customer-facing incidents · 5,000+ hours saved a year</div>
+      </article>
+      <article class="case">
+        <span class="tag">HKAIVERSE</span>
+        <h3>A company where the engineering is AI automation</h3>
+        <dl>
+          <dt>Problem</dt><dd>Run enrollment, support, invoicing, recruiting and marketing with a small team.</dd>
+          <dt>What I architected</dt><dd>50+ governed agents behind an MCP gateway, the multi-tenant ASF engine, India-region Azure OpenAI with model routing, evaluation gates and a fully private production network.</dd>
+        </dl>
+        <div class="result">~300 students interviewed by voice agents in 3–4 hours</div>
+      </article>
+    </div>
+    <p style="margin-top:18px"><a href="https://github.com/hkaiverse-ai/hemanth-portfolio/blob/main/docs/case-studies.md">Read the full case studies →</a></p>
+  </section>
+
+  <section id="experience">
+    <div class="mono">Experience</div>
+    <h2>Where I've done it</h2>
+    <div class="timeline">
+      <div class="role">
+        <h3>GenAI SRE Infrastructure Engineer · AT&amp;T</h3>
+        <div class="meta">June 2025 – present · Dallas, TX</div>
+        <ul>
+          <li>Own the Azure platform our AI agents run on: AKS, Container Apps, App Service and Functions, all built with Terraform and GitHub Actions.</li>
+          <li>Build-once releases with images scanned at build, OIDC instead of stored secrets, Key Vault through the CSI driver, and automatic failover to a second region.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Freelance AI Solutions Architect · HKAIVERSE</h3>
+        <div class="meta">May 2026 – present · Remote</div>
+        <ul>
+          <li>Architected an AI automation platform on Azure: FastAPI services on Container Apps, Azure OpenAI and Azure AI Foundry models, Cosmos DB, Entra ID.</li>
+          <li>Evaluation suites gate every model and prompt change; token budgets and kill switches cap AI spend.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>SRE / Kubernetes Platform Engineer · Procter &amp; Gamble (via LTIMindtree)</h3>
+        <div class="meta">September 2020 – June 2025 · Cincinnati, OH</div>
+        <ul>
+          <li>On call for production: P1 incidents, API latency problems and postmortems, working with Microsoft's AKS team on critical incidents.</li>
+          <li>GPU and HPC clusters including NVIDIA H100/B200 and AMD MI325X; helped cut about $100K a month in cloud cost.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>DevOps Engineer · Spirion &nbsp;·&nbsp; Platform Engineer · Cisco WebEx</h3>
+        <div class="meta">2017 – 2019</div>
+        <ul>
+          <li>Terraform for AKS, compliance checks as release gates, and Kubernetes ETL pipelines across Azure, AWS and GCP.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="mono">Skills</div>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div><b>Cloud and platform</b><div class="chips"><span>Azure</span><span>AKS</span><span>Container Apps</span><span>App Service</span><span>Functions</span><span>Cosmos DB</span><span>Private Link</span><span>AWS EKS</span><span>GCP GKE</span><span>Terraform</span><span>Bicep</span><span>GitHub Actions</span><span>ArgoCD</span><span>FluxCD</span></div></div>
+      <div><b>AI and agents</b><div class="chips"><span>Azure OpenAI</span><span>Azure AI Foundry</span><span>MCP</span><span>LangGraph</span><span>RAG</span><span>Azure AI Search</span><span>LLM evaluation</span><span>Model routing</span><span>Voice agents</span></div></div>
+      <div><b>Reliability and security</b><div class="chips"><span>SLOs</span><span>On-call</span><span>Postmortems</span><span>Failover</span><span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>Entra ID</span><span>OIDC</span><span>Kyverno</span><span>OPA Gatekeeper</span><span>Wiz</span></div></div>
+    </div>
+    <p class="mono" style="margin-top:18px">Python · TypeScript · Bash · PowerShell &nbsp;|&nbsp; CKA · AZ-305 · AI-102 · DP-100 &nbsp;|&nbsp; M.S. Industrial Engineering, University of South Florida</p>
+  </section>
+
+  <section id="resume">
+    <div class="mono">Resume</div>
+    <h2>Download</h2>
+    <div class="resume">
+      <div><b>SRE · Cloud · AI Platform</b><p>For SRE, platform and AI infrastructure roles.</p><a href="resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf">PDF</a> · <a href="resumes/Hemanth_Kumar_Dannaboyina_Resume.docx">Word</a></div>
+      <div><b>Forward Deployed · GenAI</b><p>For customer-facing AI engineering roles.</p><a href="resumes/Hemanth_Kumar_Dannaboyina_Forward_Deployed.pdf">PDF</a> · <a href="resumes/Hemanth_Kumar_Dannaboyina_Forward_Deployed.docx">Word</a></div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Florida, open to relocation. Senior SRE, AI platform and forward-deployed roles.</p>
+    </div>
+    <div class="btns">
+      <a class="btn" href="mailto:hemanthkyadav07@gmail.com">hemanthkyadav07@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/">LinkedIn</a>
+    </div>
   </div>
-
-  <div class="job">
-    <h3>Freelance AI Solutions Architect · HKAIVERSE</h3>
-    <p class="meta">May 2026 – present · Remote</p>
-    <ul>
-      <li>Architected a platform where all the engineering is AI automation. AI agents work alongside the team on enrollment, support, invoicing, recruiting and marketing.</li>
-      <li>50+ agents with limits on what each can do alone, points where a person approves, and an audit trail. Agents reach data only through an MCP gateway.</li>
-      <li>No public endpoint in production: internal Container Apps in a VNet, private endpoints to data services, and gated releases.</li>
-      <li>AI voice interviews for about 300 students from two colleges in 3 to 4 hours.</li>
-    </ul>
-  </div>
-
-  <p><a href="docs/case-studies.md">Read the case studies →</a></p>
-</section>
-
-<section id="approach">
-  <h2>How I build AI platforms</h2>
-  <div class="flow">
-    <div class="step"><b>1. Business problem</b><span>Find the manual work worth automating.</span></div>
-    <div class="step"><b>2. Architecture first</b><span>Identity, data access, failure handling, cost.</span></div>
-    <div class="step"><b>3. Build the agent</b><span>Prompts, grounding checks, evaluations.</span></div>
-    <div class="step"><b>4. Ship it</b><span>Scanned image, gated release, rollback.</span></div>
-    <div class="step"><b>5. Run it</b><span>Monitoring, alerts, budgets, postmortems.</span></div>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><b>Cloud and platform</b>Azure (AKS, Container Apps, App Service, Functions, Cosmos DB, Key Vault, Private Link), AWS EKS, GCP GKE, Terraform, Bicep, GitHub Actions, ArgoCD, FluxCD</div>
-    <div><b>AI and agents</b>Azure OpenAI, Azure AI Foundry, MCP, LangGraph, RAG, Azure AI Search, LLM evaluation, ElevenLabs voice agents</div>
-    <div><b>Reliability and security</b>SLOs, on-call, incident response, postmortems, failover, Prometheus, Grafana, OpenTelemetry, Kyverno, OPA Gatekeeper, Wiz</div>
-    <div><b>Languages and credentials</b>Python, TypeScript, Bash, PowerShell · CKA, AZ-305, AI-102, DP-100 · M.S. Industrial Engineering, University of South Florida</div>
-  </div>
-</section>
-
-<section id="resume">
-  <h2>Resumes</h2>
-  <table>
-    <tr><th>Version</th><th>Download</th></tr>
-    <tr><td>SRE / Cloud / AI Platform</td><td><a href="resumes/Hemanth_Kumar_Dannaboyina_Resume.pdf">PDF</a> · <a href="resumes/Hemanth_Kumar_Dannaboyina_Resume.docx">Word</a></td></tr>
-    <tr><td>Forward Deployed / GenAI</td><td><a href="resumes/Hemanth_Kumar_Dannaboyina_Forward_Deployed.pdf">PDF</a> · <a href="resumes/Hemanth_Kumar_Dannaboyina_Forward_Deployed.docx">Word</a></td></tr>
-  </table>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Based in Florida and open to relocation. The best way to reach me is <a href="mailto:hemanthkyadav07@gmail.com">hemanthkyadav07@gmail.com</a> or <a href="https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/">LinkedIn</a>.</p>
-</section>
 </main>
 
 <footer>
-  <div class="wrap">This site holds my public career material only. It contains no employer or client source code, internal screenshots, credentials or customer data.</div>
+  <div class="wrap">Public career material only. No employer or client source code, internal screenshots, credentials or customer data. Diagrams are simplified illustrations.</div>
 </footer>
 </body>
 </html>
