@@ -40,7 +40,7 @@ The way I work is simple: understand the business problem, design the architectu
 
 ### Procter & Gamble (via LTIMindtree) · SRE / Kubernetes Platform Engineer · 2020–2025
 - Started with 2 public clusters in the China region, onboarded about 50 by hand, then moved cluster builds to Terraform and Launchpad.
-- Upgraded clusters by hand from v1.14 to v1.25, then automated it with PowerShell runbooks in Azure Automation (control plane first, new nodes, drain and delete the old ones, every failed node on a dashboard). Later rounds reached v1.32 with no customer-facing incidents.
+- Upgraded clusters by hand from v1.14 to v1.25, then automated it with PowerShell runbooks in Azure Automation (control plane first, new nodes, drain and delete the old ones, every failed node on a dashboard). Later rounds reached v1.32 through staged rollouts.
 - Moved to private clusters with Private Link, ran Wiz with Kyverno and OPA Gatekeeper, and set up Velero backups before AKS had backup built in.
 - On call for production, P1 incidents and postmortems; GPU and HPC clusters including NVIDIA H100/B200 and AMD MI325X.
 
@@ -48,7 +48,7 @@ The way I work is simple: understand the business problem, design the architectu
 - Architected an AI automation platform on Azure where agents work alongside the team on enrollment, support, invoicing, recruiting and marketing: FastAPI services on Container Apps, Azure OpenAI and Azure AI Foundry models, Cosmos DB, Entra ID.
 - 50+ agents, each with limits on what it can do alone, points where a person has to approve, and an audit trail. Agents reach data only through an MCP gateway.
 - The multi-tenant ASF engine reads evidence, writes grounded gap readings and plans next steps, with OIDC tenant isolation and per-tenant spend caps.
-- Model routing keeps learner data on India-region Azure OpenAI; evaluation suites gate every model and prompt change.
+- Model routing keeps learner data on India-region Azure OpenAI; evaluation suites gate model and prompt changes.
 - Production has no public endpoint: internal Container Apps in a VNet, private endpoints to data services, and gated releases.
 - Voice interview agents screened about 300 students from two colleges in 3 to 4 hours.
 

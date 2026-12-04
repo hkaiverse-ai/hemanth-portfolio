@@ -42,10 +42,10 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 
 **What I did.**
 - Hosted workloads for different P&G businesses on these clusters: GPU training and inference, CPU-heavy data jobs and customer-facing apps, each on its own stack.
-- Ran GitOps with Flux and ArgoCD so every cluster and app change went through Git, and kept Istio, Cilium and Prometheus compatible across upgrades.
+- Ran GitOps with Flux and ArgoCD for cluster and app changes, and kept Istio, Cilium and Prometheus compatible across upgrades.
 - Built event-driven integrations with Event Hubs and Service Bus that feed cluster events and metrics into Application Insights, Prometheus and Grafana.
 - Onboarded about 50 clusters by hand, then moved cluster builds to Terraform and Launchpad, a self-service portal used by 200+ engineering teams that saves 5,000+ engineering hours a year.
-- Upgraded clusters by hand from v1.14 to v1.25, then automated upgrades with PowerShell runbooks in Azure Automation, wired to Service Bus and Application Insights. Each run upgrades the control plane, adds nodes on the new version, drains the old ones and deletes them. Every upgrade and failed node shows on a dashboard. Later rounds reached v1.32 with no customer-facing incidents.
+- Upgraded clusters by hand from v1.14 to v1.25, then automated upgrades with PowerShell runbooks in Azure Automation, wired to Service Bus and Application Insights. Each run upgrades the control plane, adds nodes on the new version, drains the old ones and deletes them. Every upgrade and failed node shows on a dashboard. Later rounds reached v1.32 through staged rollouts.
 - Moved to private clusters with Private Link and private endpoints to PaaS services, ran Wiz with Kyverno and OPA Gatekeeper admission policies, and set up Velero backups before AKS offered backup built in.
 - Was on call for production, handled P1 incidents and API latency problems (including load balancer testing), and wrote postmortems.
 - Supported GPU and HPC clusters, including NVIDIA H100/B200 and AMD MI325X: drivers, kernels, RDMA and stress tests, Slurm scheduling.
