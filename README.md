@@ -33,7 +33,7 @@ The way I work is simple: understand the business problem, design the architectu
 
 ### AT&T · GenAI SRE Infrastructure Engineer · 2025–present
 - **Supplier asset recovery.** Network equipment such as fiber optic gear came back from suppliers in bulk FedEx returns with no tracking and sat at regional sites. I built agents that match pallet numbers to find it and start recovery.
-- **Agent Hub.** An App Service app that gives business leaders one view of their overall agentic investment: every agent we run, who owns it and what it is doing.
+- **Agent Hub.** An App Service app that gives business leaders one view of every agent we run, who owns it and what it is doing.
 - **Event-driven SRE agents.** Application Insights alerts flow over Service Bus to Functions, Container Apps and Logic Apps; that orchestration is now moving into Azure AI Foundry.
 - **Central Azure AI Foundry.** I onboard application teams to one shared Foundry orchestrator and Azure OpenAI instead of each team running its own.
 - **Secure releases.** Images are scanned at build and promoted unchanged to production, pipelines use OIDC instead of stored secrets, and agent services fail over to a second region.
@@ -47,7 +47,6 @@ The way I work is simple: understand the business problem, design the architectu
 ### HKAIVERSE · Freelance AI Solutions Architect · 2026–present
 - Architected an AI automation platform on Azure where agents work alongside the team on enrollment, support, invoicing, recruiting and marketing: FastAPI services on Container Apps, Azure OpenAI and Azure AI Foundry models, Cosmos DB, Entra ID.
 - 50+ agents, each with limits on what it can do alone, points where a person has to approve, and an audit trail. Agents reach data only through an MCP gateway.
-- The multi-tenant ASF engine reads evidence, writes grounded gap readings and plans next steps, with OIDC tenant isolation and per-tenant spend caps.
 - Model routing keeps learner data on India-region Azure OpenAI; evaluation suites gate model and prompt changes.
 - Production has no public endpoint: internal Container Apps in a VNet, private endpoints to data services, and gated releases.
 - Voice interview agents screened about 300 students from two colleges in 3 to 4 hours.

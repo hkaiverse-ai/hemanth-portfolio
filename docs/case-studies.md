@@ -19,7 +19,7 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 **Problem.** Business leaders had no single view of the AI agents being built, and every application team was setting up its own model access.
 
 **What I built.**
-- **Agent Hub** on Azure App Service: one view of the overall agentic investment, with every agent, its owner and what it is doing.
+- **Agent Hub** on Azure App Service: one view of every agent, its owner and what it is doing.
 - **Central Azure AI Foundry onboarding:** application teams connect to one shared Foundry orchestrator and Azure OpenAI instead of running their own.
 
 **How I approach a new agent.** Architecture first: how it signs in, what data it can reach, how it fails and what it costs. Then prompt versioning, grounding checks, evaluation runs and fallback models before it goes live, and monitoring, alerting and token budgets after.
@@ -63,7 +63,6 @@ Short write-ups of work I can talk through in detail. Numbers are the ones I can
 - 50+ agents, each with limits on what it can do alone, points where a person has to approve, and an audit trail.
 - Agents reach data only through an MCP gateway with an approved tool list.
 - Release gates run evaluation suites against each model and prompt version.
-- The multi-tenant ASF engine reads evidence, writes grounded gap readings and plans next steps, with OIDC tenant isolation and per-tenant spend caps.
 - Model routing keeps learner data on India-region Azure OpenAI deployments (GPT-4o, GPT-4.1-mini).
 - Production has no public endpoint: internal Container Apps in a Central India VNet behind a Cloudflare tunnel, private endpoints to Cosmos DB, Key Vault and Azure OpenAI, and learner AI calls kept in India.
 - Business systems: a read-only Dynamics 365 connector that never pulls personal fields, secure banking and payment integrations, and voice interview agents.
