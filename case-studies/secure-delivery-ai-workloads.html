@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Secure delivery for AI workloads · Hemanth Kumar Dannaboyina</title>
+<meta name="description" content="The release pattern I use for AI services: build once, scan, sign in without stored secrets, keep data private, gate on evaluations, and roll back fast.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site" aria-label="Main">
+  <div class="bar">
+    <a class="brand" href="../index.html">Hemanth<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <ul id="site-menu">
+      <li><a href="../index.html#case-studies">Case studies</a></li>
+      <li><a href="kubernetes-gpu-fleet-upgrades.html">Kubernetes and GPU</a></li>
+      <li><a href="secure-delivery-ai-workloads.html" aria-current="page">Secure AI delivery</a></li>
+      <li><a href="hkaiverse-learning-workflow.html">HKAIVERSE workflow</a></li>
+      <li><a href="../index.html#resume">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <header class="case-head">
+    <div class="mono">Case study 2 · AT&amp;T (client) and my own platforms · 2025–present</div>
+    <h1>Secure delivery for AI workloads</h1>
+    <p class="lead">An AI service is still a service. Before it ships I decide how it signs in, what data it can reach, how it fails and what it costs. Then the release path enforces those decisions.</p>
+  </header>
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h">The release path</h2>
+    <figure class="diagram" aria-labelledby="flow-cap">
+      <ol class="flow">
+        <li><b>Build once</b>One container image per commit</li>
+        <li><b>Scan</b>The image is scanned before it can move</li>
+        <li><b>Sign in without secrets</b>The pipeline gets a short-lived token through OIDC</li>
+        <li><b>Evaluate</b>Model and prompt changes must pass evaluation suites</li>
+        <li><b>Release</b>The same image is promoted to production, behind a smoke test</li>
+        <li><b>Run</b>Alerts, token budgets and a kill switch; roll back to the last good image</li>
+      </ol>
+      <figcaption id="flow-cap">The same image moves from build to production unchanged. Generic illustration; it contains no employer topology or resource names.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why each step is there</h2>
+    <h3>No stored cloud secrets</h3>
+    <p>With OIDC, the cloud issues a short-lived token to each pipeline run, so there are no long-lived credentials sitting in the CI system. Running services use managed identities in the same way.</p>
+    <h3>Data stays on the private network</h3>
+    <p>Data services are reached through private endpoints: an IP address inside the virtual network, not a public address.</p>
+    <h3>Models are released like code</h3>
+    <p>A prompt or model change is a release. It has to pass its evaluation suite before it reaches users, and it carries a version so it can be rolled back.</p>
+    <h3>Failure and cost are designed in</h3>
+    <p>Each agent has an alert, a token budget and a kill switch. At AT&amp;T, services also <span class="verify">fail over to a second region</span>.</p>
+  </section>
+
+  <section aria-labelledby="where-h">
+    <h2 id="where-h">Where I've used it</h2>
+    <ul>
+      <li><b>AT&amp;T (client, through Tekinvaderz LLC):</b> build-once scanned images, OIDC instead of stored secrets, and onboarding of application teams to one shared Azure AI Foundry.</li>
+      <li><b>HKAIVERSE and Leanova OpEx Solutions:</b> Azure Container Apps, managed identities, private endpoints and Entra sign-in, deployed from GitHub with OIDC.</li>
+    </ul>
+    <p class="mono">Not shown on purpose: resource names and IDs, network layout, pipelines, logs and screenshots.</p>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ul class="sources">
+      <li>My resume (December 2026), for the roles and what I built.</li>
+      <li><a href="https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect">GitHub: security hardening with OpenID Connect</a>.</li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview">Microsoft Learn: what is a private endpoint?</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Public career material only. Illustrations are generic and contain no employer systems or data.</footer>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

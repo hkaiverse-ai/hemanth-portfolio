@@ -27,8 +27,18 @@
   nav .brand { font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
   nav .brand span { color: var(--accent); }
   nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; font-weight: 500; }
-  nav ul a { color: var(--muted); }
-  nav ul a:hover { color: var(--ink); text-decoration: none; }
+  nav ul a { color: var(--muted); display: inline-block; padding: 10px 2px; }
+  nav ul a:hover { color: var(--ink); text-decoration: underline; }
+  .menu-toggle { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--ink); min-height: 44px; cursor: pointer; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 50; }
+  .skip:focus { left: 12px; }
+  details.alt { margin-top: 14px; font-size: 15px; }
+  details.alt summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+  .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cs-grid a.case { color: inherit; text-decoration: none; }
+  .cs-grid a.case:hover { border-color: var(--ink); }
+  .cs-grid .go { margin-top: auto; padding-top: 12px; color: var(--accent); font-weight: 600; }
 
   .hero { padding: 80px 0 56px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
   .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 14px 0 18px; font-weight: 800; }
@@ -63,7 +73,7 @@
 
   .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .case { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
-  .case .tag { align-self: flex-start; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+  .case .tag { align-self: flex-start; background: var(--accent-soft); color: #1a46c4; font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 99px; }
   .case h3 { margin: 12px 0 10px; font-size: 20px; letter-spacing: -.01em; }
   .case dl { margin: 0; font-size: 15px; }
   .case dt { font-weight: 600; margin-top: 10px; }
@@ -102,15 +112,24 @@
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     .principles { grid-template-columns: 1fr 1fr; }
     .cases, .skills, .resume { grid-template-columns: 1fr; }
-    nav ul { display: none; }
+    .cs-grid { grid-template-columns: 1fr; }
+    .menu-toggle { display: inline-block; }
+    nav .wrap { position: relative; }
+    nav ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 24px 14px; }
+    nav ul.open { display: flex; }
+    nav ul a { padding: 12px 0; width: 100%; font-size: 17px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#top">Skip to content</a>
+<nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">Hemanth<span>.</span></a>
-    <ul>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <ul id="site-menu">
+      <li><a href="#case-studies">Case studies</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -136,7 +155,7 @@
       <div class="mono">Right now</div>
       <ul>
         <li><b>AT&amp;T · GenAI SRE Infrastructure Engineer</b><span>AI agents for business teams, and the Azure platform they run on</span></li>
-        <li><b>HKAIVERSE · Freelance AI Solutions Architect</b><span>A platform where all the engineering is AI automation</span></li>
+        <li><b>HKAIVERSE · Freelance AI Solutions Architect</b><span>Personalized AI education, delivered with the Leanova OpEx Solutions team</span></li>
         <li><b>Open to</b><span>Senior SRE, AI platform and forward-deployed roles · Florida, open to relocation</span></li>
       </ul>
     </aside>
@@ -149,11 +168,38 @@
     <div class="stat"><b>15–20</b><span>FTEs of manual work taken over by agents</span></div>
   </div>
 
+  <section id="case-studies" aria-labelledby="cs-h">
+    <div class="mono">Case studies</div>
+    <h2 id="cs-h">Three things I can walk you through</h2>
+    <div class="cs-grid">
+      <a class="case" href="case-studies/kubernetes-gpu-fleet-upgrades.html">
+        <span class="tag">Procter &amp; Gamble</span>
+        <h3>Kubernetes and GPU fleet upgrades</h3>
+        <p>Upgraded clusters by hand from v1.14 to v1.25, then automated the steps. Set up NVIDIA GPU node pools with MIG or time-slicing.</p>
+        <span class="go">Read the case study →</span>
+      </a>
+      <a class="case" href="case-studies/secure-delivery-ai-workloads.html">
+        <span class="tag">AT&amp;T and my platforms</span>
+        <h3>Secure delivery for AI workloads</h3>
+        <p>Build once, scan, sign in without stored secrets, keep data private, gate on evaluations, roll back fast.</p>
+        <span class="go">Read the case study →</span>
+      </a>
+      <a class="case" href="case-studies/hkaiverse-learning-workflow.html">
+        <span class="tag">HKAIVERSE · synthetic example</span>
+        <h3>A personalized learning workflow</h3>
+        <p>One made-up learner, from a gap check to practice, AI feedback and a next step, with a person deciding anything that counts.</p>
+        <span class="go">Read the case study →</span>
+      </a>
+    </div>
+  </section>
+
   <section id="approach">
     <div class="mono">How I work</div>
     <h2>Architecture first, then the agent</h2>
     <div class="arch">
-      <svg viewBox="0 0 1000 300" role="img" aria-label="Application teams connect through an MCP gateway to a central AI Foundry and Azure OpenAI, inside a private network with monitoring and cost controls">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="arch-title arch-desc">
+        <title id="arch-title">How AI agents reach models and data</title>
+        <desc id="arch-desc">Business apps and AI agents call an MCP gateway with approved tools and an audit trail. The gateway calls a central AI Foundry, which reaches Azure OpenAI and business data. Everything sits on a private network, with monitoring, alerts, token budgets, kill switches and evaluations before release.</desc>
         <defs>
           <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/></marker>
         </defs>
@@ -180,6 +226,17 @@
           <path d="M730,145 L788,172"/>
         </g>
       </svg>
+      <details class="alt">
+        <summary>Text version of this diagram</summary>
+        <ol>
+          <li>Business apps and AI agents send requests to an MCP gateway. The gateway only allows approved tools and keeps an audit trail.</li>
+          <li>The gateway calls one central AI Foundry orchestrator, shared by all teams.</li>
+          <li>The orchestrator reaches Azure OpenAI and business data.</li>
+          <li>All of this sits on a private network with no public endpoint.</li>
+          <li>Monitoring, alerts, token budgets, kill switches and evaluations before release cover every step.</li>
+        </ol>
+        <p>This is a simplified, generic illustration, not a copy of any employer's system.</p>
+      </details>
     </div>
     <div class="principles">
       <div><b>1. The problem</b>Find the manual work worth automating, with the business team.</div>
@@ -256,7 +313,7 @@
         </ul>
       </div>
       <div class="role">
-        <h3>SRE / Kubernetes Platform Engineer · Procter &amp; Gamble (via LTIMindtree)</h3>
+        <h3>SRE / Kubernetes Platform Engineer · Procter &amp; Gamble (through Tekinvaderz LLC and LTIMindtree)</h3>
         <div class="meta">September 2020 – June 2025 · Cincinnati, OH</div>
         <ul>
           <li>On call for production: P1 incidents, API latency problems and postmortems, working with Microsoft's AKS team on critical incidents.</li>
@@ -264,7 +321,7 @@
         </ul>
       </div>
       <div class="role">
-        <h3>DevOps Engineer · Spirion &nbsp;·&nbsp; Platform Engineer · Cisco WebEx</h3>
+        <h3>DevOps Engineer · Spirion &nbsp;·&nbsp; Platform Engineer Intern · Cisco WebEx</h3>
         <div class="meta">2017 – 2019</div>
         <ul>
           <li>Terraform for AKS, compliance checks as release gates, and Kubernetes ETL pipelines across Azure, AWS and GCP.</li>
@@ -308,5 +365,6 @@
 <footer>
   <div class="wrap">Public career material only. No employer or client source code, internal screenshots, credentials or customer data. Diagrams are simplified illustrations.</div>
 </footer>
+<script src="assets/nav.js"></script>
 </body>
 </html>

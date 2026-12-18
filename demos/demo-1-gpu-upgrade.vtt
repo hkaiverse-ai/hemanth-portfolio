@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:07.000
+[MOCK] This is a mock. It's a small test cluster on my laptop, and the GPU nodes are simulated.
+
+00:07.000 --> 00:16.000
+When I upgraded clusters, I always followed the same order. First, I check that every add-on supports the next version.
+
+00:16.000 --> 00:26.000
+Then the control plane goes up one minor version. Kubernetes doesn't let you skip versions, and nodes can't be newer than the control plane.
+
+00:26.000 --> 00:35.000
+Next, I add a new node pool on the new version, with the same GPU label, so GPU workloads have somewhere to land.
+
+00:35.000 --> 00:46.000
+Now I cordon the old nodes and drain them. The drain respects disruption budgets, so workloads move a few at a time.
+
+00:46.000 --> 00:54.000
+I wait for the health checks. Every workload has to be running and ready on the new nodes.
+
+00:54.000 --> 01:03.000
+Only then do I remove the old pool. If a node fails, it goes on the dashboard instead of being silently retried.
+
+01:03.000 --> 01:10.000
+I did this by hand for many rounds before I scripted it. The script just runs the same order.
+
+01:10.000 --> 01:15.000
+[MOCK] Again, this was a mock with simulated GPUs. No real system is shown.

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Kubernetes and GPU fleet upgrades · Hemanth Kumar Dannaboyina</title>
+<meta name="description" content="How I upgraded Kubernetes clusters by hand, then automated the steps, and set up NVIDIA GPU node pools, as part of a platform team that grew a fleet to 150+ clusters.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site" aria-label="Main">
+  <div class="bar">
+    <a class="brand" href="../index.html">Hemanth<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <ul id="site-menu">
+      <li><a href="../index.html#case-studies">Case studies</a></li>
+      <li><a href="kubernetes-gpu-fleet-upgrades.html" aria-current="page">Kubernetes and GPU</a></li>
+      <li><a href="secure-delivery-ai-workloads.html">Secure AI delivery</a></li>
+      <li><a href="hkaiverse-learning-workflow.html">HKAIVERSE workflow</a></li>
+      <li><a href="../index.html#resume">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <header class="case-head">
+    <div class="mono">Case study 1 · Procter &amp; Gamble, through Tekinvaderz LLC and LTIMindtree · 2020–2025</div>
+    <h1>Kubernetes and GPU fleet upgrades</h1>
+    <p class="lead">I upgraded clusters by hand until I knew every step, then turned those steps into runbooks. I also set up NVIDIA GPU node pools for ML training and inference.</p>
+  </header>
+
+  <section aria-labelledby="split">
+    <h2 id="split">The team's platform, and my part in it</h2>
+    <p>This was a platform team's work. The fleet numbers belong to the team; the right-hand column is what I did myself.</p>
+    <table class="split">
+      <caption class="mono" style="text-align:left;padding:10px 14px">Team estate compared with my own contribution</caption>
+      <thead><tr><th scope="col">The platform team's estate</th><th scope="col">What I did</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><ul>
+            <li>Started in 2020 with 2 public clusters.</li>
+            <li>Grew to 150+ clusters across AKS, EKS and GKE.</li>
+            <li>Shared by many business teams: GPU training and inference, data jobs and customer-facing apps.</li>
+          </ul></td>
+          <td><ul>
+            <li>Onboarded about <span class="verify">50</span> clusters by hand.</li>
+            <li>Ran upgrades by hand from v1.14 to v1.25.</li>
+            <li>Wrote PowerShell runbooks that automated the upgrade steps.</li>
+            <li>Set up NVIDIA GPU node pools, with MIG partitioning or time-slicing chosen per workload.</li>
+            <li>On call for production; handled P1 incidents and wrote postmortems.</li>
+          </ul></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h">How one upgrade ran</h2>
+    <p>Kubernetes moves the control plane one minor version at a time, and nodes are never newer than the control plane. So every round followed the same order.</p>
+    <figure class="diagram" aria-labelledby="flow-cap">
+      <ol class="flow">
+        <li><b>Check</b>Add-ons and middleware support the next version</li>
+        <li><b>Control plane</b>Upgrade one minor version</li>
+        <li><b>New nodes</b>Add a node pool on the new version</li>
+        <li><b>Drain</b>Cordon and drain old nodes, respecting disruption budgets</li>
+        <li><b>Verify</b>Workload health checks pass</li>
+        <li><b>Clean up</b>Remove the old pool; failed nodes go on a dashboard</li>
+      </ol>
+      <figcaption id="flow-cap">Upgrade order, one minor version per round. Generic illustration; it shows no employer cluster names, regions or topology.</figcaption>
+    </figure>
+    <p>After doing this by hand from v1.14 to v1.25, I scripted the same order in PowerShell runbooks. <span class="verify">Later rounds reached v1.32 through staged rollouts</span>.</p>
+  </section>
+
+  <section aria-labelledby="gpu-h">
+    <h2 id="gpu-h">Choosing MIG or time-slicing for GPU workloads</h2>
+    <div class="card">
+      <p style="margin-top:0"><b>MIG</b> splits a supported NVIDIA GPU into isolated instances, each with its own compute and memory. I used it where teams needed isolation.</p>
+      <p style="margin-bottom:0"><b>Time-slicing</b> lets several pods share one GPU, but they get no memory or fault isolation. I used it for lighter or bursty work where sharing mattered more than isolation.</p>
+    </div>
+    <p>GPU models in that environment: <span class="verify">NVIDIA H100/B200 and AMD MI325X</span>.</p>
+  </section>
+
+  <section aria-labelledby="talk-h">
+    <h2 id="talk-h">What I can walk you through</h2>
+    <ul>
+      <li>How I decided an add-on was safe to carry to the next version.</li>
+      <li>What went wrong in drains and how the runbook handled it.</li>
+      <li>How MIG profiles and time-slicing replicas were chosen per team.</li>
+    </ul>
+    <p class="mono">Not shown on purpose: cluster names, subscriptions, network layout, logs and screenshots.</p>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ul class="sources">
+      <li>My resume (December 2026) and public LinkedIn profile, for the roles, dates and my own part.</li>
+      <li><a href="https://kubernetes.io/releases/version-skew-policy/">Kubernetes version skew policy</a>: one minor version at a time, control plane first.</li>
+      <li><a href="https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/">Kubernetes: safely drain a node</a>.</li>
+      <li><a href="https://docs.nvidia.com/datacenter/tesla/mig-user-guide/">NVIDIA MIG user guide</a>.</li>
+      <li><a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">NVIDIA GPU Operator: time-slicing</a>.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Public career material only. Illustrations are generic and contain no employer systems or data.</footer>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
