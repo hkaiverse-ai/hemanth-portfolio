@@ -105,6 +105,32 @@
   .contact .btn { background: #fff; color: var(--ink); border: 0; }
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
 
+  .layers { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; margin-top: 18px; align-items: start; }
+  .layers ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .layers button.layer { width: 100%; text-align: left; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; min-height: 56px; transition: transform .2s ease, box-shadow .2s ease; }
+  .layers button.layer .n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: #1a46c4; font-weight: 700; font-size: 14px; }
+  .layers button.layer b { display: block; font-size: 16px; }
+  .layers button.layer span.s { color: var(--muted); font-size: 14px; }
+  .layers button.layer[aria-expanded="true"] { border-color: var(--ink); box-shadow: 0 10px 30px -18px rgba(15,20,32,.6); transform: translateX(6px); }
+  .layers button.layer[aria-expanded="true"] .n { background: var(--ink); color: #fff; }
+  .layer-panel { background: var(--dark); color: #e9edf5; border-radius: 16px; padding: 22px 24px; min-height: 260px; }
+  .layer-panel h3 { margin: 0 0 6px; color: #fff; font-size: 20px; }
+  .layer-panel p { color: #c3cad8; margin: 0 0 12px; }
+  .layer-panel ul { margin: 0; padding-left: 18px; color: #e9edf5; }
+  .layer-panel li { margin-bottom: 6px; }
+  .layer-panel .mono { color: #9aa6bd; }
+  @media (prefers-reduced-motion: reduce) { .layers button.layer { transition: none; } .layers button.layer[aria-expanded="true"] { transform: none; } }
+  @media (max-width: 900px) { .layers { grid-template-columns: 1fr; } }
+  .ask { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .ask form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .ask input { flex: 1 1 260px; font: inherit; padding: 12px 14px; border: 1px solid #b8b3a7; border-radius: 10px; min-height: 48px; }
+  .ask button { font: inherit; font-weight: 600; border-radius: 10px; padding: 12px 16px; min-height: 48px; cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: #fff; }
+  .ask button.secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .ask button[aria-pressed="true"] { background: #b42318; border-color: #b42318; color: #fff; }
+  .ask .chips button { font-size: 14px; font-weight: 500; min-height: 40px; padding: 8px 12px; background: #f3f1ec; color: var(--ink); border: 1px solid var(--line); }
+  .ask .answer { margin-top: 16px; border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; min-height: 48px; }
+  .ask .answer p { margin: 0 0 6px; }
+  .ask .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding-top: 48px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -134,6 +160,8 @@
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#ask">Ask me</a></li>
+      <li><a href="present.html">Presentation</a></li>
       <li><a href="#resume">Resume</a></li>
     </ul>
   </div>
@@ -245,6 +273,20 @@
       <div><b>4. The release</b>Scanned image, gated release, rollback, no stored secrets.</div>
       <div><b>5. The run</b>On-call, alerts, budgets and postmortems after go-live.</div>
     </div>
+
+    <h3 style="margin:48px 0 0;font-size:22px" id="layers-h">The five layers of an AI platform I build</h3>
+    <p style="color:var(--muted);margin:6px 0 0">Choose a layer to see what goes in it. Generic, not a copy of any employer's system.</p>
+    <div class="layers" data-layers>
+      <ol aria-labelledby="layers-h">
+        <li><button class="layer" type="button" aria-expanded="true" aria-controls="layer-panel" data-layer="0"><span class="n">1</span><span><b>Business intent</b><span class="s">The problem, its owner, how we measure it</span></span></button></li>
+        <li><button class="layer" type="button" aria-expanded="false" aria-controls="layer-panel" data-layer="1"><span class="n">2</span><span><b>Guardrails</b><span class="s">Identity, consent, approved tools, approvals</span></span></button></li>
+        <li><button class="layer" type="button" aria-expanded="false" aria-controls="layer-panel" data-layer="2"><span class="n">3</span><span><b>Orchestration</b><span class="s">Agents, plans and evaluations</span></span></button></li>
+        <li><button class="layer" type="button" aria-expanded="false" aria-controls="layer-panel" data-layer="3"><span class="n">4</span><span><b>Models and data</b><span class="s">Model deployments, search, records</span></span></button></li>
+        <li><button class="layer" type="button" aria-expanded="false" aria-controls="layer-panel" data-layer="4"><span class="n">5</span><span><b>Platform and reliability</b><span class="s">Runtime, releases, alerts, cost</span></span></button></li>
+      </ol>
+      <div class="layer-panel" id="layer-panel" role="region" aria-live="polite" aria-labelledby="layer-title"></div>
+    </div>
+    <noscript><p>Layers: 1 Business intent, 2 Guardrails, 3 Orchestration, 4 Models and data, 5 Platform and reliability.</p></noscript>
   </section>
 
   <section id="work">
@@ -341,6 +383,30 @@
     <p class="mono" style="margin-top:18px">Python · TypeScript · Bash · PowerShell &nbsp;|&nbsp; CKA · AZ-305 · AI-102 · DP-100 &nbsp;|&nbsp; M.S. Industrial Engineering, University of South Florida</p>
   </section>
 
+  <section id="ask" aria-labelledby="ask-h">
+    <div class="mono">Ask about my work</div>
+    <h2 id="ask-h">Ask a question, by voice or typing</h2>
+    <div class="ask" data-ask>
+      <p style="margin:0">Pick a question or ask your own. Answers are written by me ahead of time and read aloud; this is not an AI chatbot.</p>
+      <div class="chips" role="group" aria-label="Suggested questions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button type="button" data-q="What do you do at AT&amp;T?">What do you do at AT&amp;T?</button>
+        <button type="button" data-q="How did you upgrade Kubernetes clusters?">Kubernetes upgrades</button>
+        <button type="button" data-q="How do you ship AI safely?">Shipping AI safely</button>
+        <button type="button" data-q="What is HKAIVERSE?">What is HKAIVERSE?</button>
+        <button type="button" data-q="What roles are you looking for?">Roles you want</button>
+      </div>
+      <form data-ask-form>
+        <label for="ask-input" class="mono" style="flex-basis:100%">Your question</label>
+        <input id="ask-input" name="q" type="text" autocomplete="off" placeholder="For example: what GPUs have you worked with?">
+        <button type="submit">Ask</button>
+        <button type="button" class="secondary" data-mic aria-pressed="false" hidden>Speak</button>
+        <button type="button" class="secondary" data-stop>Stop voice</button>
+      </form>
+      <div class="answer" data-answer role="status" aria-live="polite"><p>Answers appear here and are read aloud.</p></div>
+      <p class="note" data-voice-note></p>
+    </div>
+  </section>
+
   <section id="resume">
     <div class="mono">Resume</div>
     <h2>Download</h2>
@@ -366,5 +432,7 @@
   <div class="wrap">Public career material only. No employer or client source code, internal screenshots, credentials or customer data. Diagrams are simplified illustrations.</div>
 </footer>
 <script src="assets/nav.js"></script>
+<script src="assets/layers.js"></script>
+<script src="assets/ask.js"></script>
 </body>
 </html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation · Hemanth Kumar Dannaboyina</title>
+<meta name="description" content="An eight-slide walkthrough of how Hemanth builds and runs AI platforms, with optional spoken narration and captions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+  body { background: #0f1420; color: #e9edf5; }
+  nav.site { background: rgba(15,20,32,.95); border-color: #263044; }
+  nav.site .brand, nav.site ul a { color: #e9edf5; }
+  nav.site ul a { color: #b8c1d3; }
+  nav.site ul a:hover, nav.site ul a[aria-current="page"] { color: #fff; }
+  #deck > h1.mono { color: #9aa6bd; }
+  .menu-toggle { background: #1b2232; color: #fff; border-color: #34405a; }
+  @media (max-width: 900px) { nav.site ul { background: #0f1420; border-color: #263044; } }
+  .deck { max-width: 1040px; margin: 0 auto; padding: 22px; }
+  .stage { position: relative; perspective: 1400px; }
+  .slide { position: absolute; inset: 0; background: linear-gradient(160deg, #172036 0%, #111827 100%); border: 1px solid #2b3650; border-radius: 22px; padding: 38px 40px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s; opacity: 0; transform: rotateY(28deg) translateZ(-260px) translateX(18%); }
+  .slide.before { transform: rotateY(-28deg) translateZ(-260px) translateX(-18%); }
+  .slide.current { opacity: 1; transform: none; }
+  .slide h1, .slide h2 { color: #fff; letter-spacing: -.02em; margin: 6px 0 14px; }
+  .slide h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.08; }
+  .slide h2 { font-size: clamp(24px, 3.6vw, 34px); }
+  .slide p { color: #c3cad8; font-size: 19px; max-width: 760px; }
+  .slide .mono { color: #8f9ab0; }
+  .slide ol.flow > li { background: #1d2740; border-color: #364466; color: #e9edf5; }
+  .slide ol.flow > li::after { color: #8f9ab0; }
+  .slide ol.flow > li.ai { background: #3a3010; border-color: #8a7020; }
+  .slide ol.flow > li.human { background: #12382a; border-color: #2f7a57; }
+  .slide ul { color: #e9edf5; font-size: 18px; }
+  .slide li { margin-bottom: 6px; }
+  .slide .label.mock { color: #3d2c00; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid2 > div { background: #1a2236; border: 1px solid #2b3650; border-radius: 14px; padding: 16px 18px; }
+  .grid2 b { color: #fff; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .controls .group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .controls button { font: inherit; font-weight: 600; min-height: 48px; min-width: 48px; padding: 10px 16px; border-radius: 12px; border: 1px solid #34405a; background: #1b2232; color: #fff; cursor: pointer; }
+  .controls button:disabled { opacity: .45; cursor: not-allowed; }
+  .controls button[aria-pressed="true"] { background: #fff; color: #0f1420; }
+  .counter { color: #b8c1d3; font-weight: 600; }
+  .captions { margin-top: 14px; background: #000; color: #fff; border-radius: 12px; padding: 14px 18px; font-size: 18px; line-height: 1.5; min-height: 58px; }
+  .captions .mono { color: #9aa6bd; display: block; margin-bottom: 4px; }
+  .hint { color: #8f9ab0; font-size: 14px; margin-top: 10px; }
+  a { color: #9bb8ff; }
+  @media (max-width: 760px) {
+    .slide { padding: 24px 20px; }
+    .slide p, .slide ul { font-size: 17px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide.before { transition: opacity .2s; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#deck">Skip to presentation</a>
+<nav class="site" aria-label="Main">
+  <div class="bar">
+    <a class="brand" href="index.html">Hemanth<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <ul id="site-menu">
+      <li><a href="index.html#case-studies">Case studies</a></li>
+      <li><a href="index.html#approach">Architecture</a></li>
+      <li><a href="index.html#ask">Ask me</a></li>
+      <li><a href="present.html" aria-current="page">Presentation</a></li>
+      <li><a href="index.html#resume">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="deck" id="deck">
+  <h1 class="mono" style="margin:10px 0 14px;font-weight:500">Presentation · 8 slides · about 3 minutes with narration</h1>
+
+  <div class="stage" role="region" aria-roledescription="carousel" aria-label="Presentation slides">
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"
+      data-say="Hi, I'm Hemanth. I build and run cloud platforms for AI, and the AI agents that run on them. Over the next few slides I'll show how I work, three case studies, and where I've done it.">
+      <div class="mono">Hemanth Kumar Dannaboyina</div>
+      <h1>AI Platform and Reliability Engineer</h1>
+      <p>I build and run cloud platforms for AI, and the AI agents that run on them. 8+ years across Azure, AWS and GCP.</p>
+      <p class="mono">Kubernetes · GPU infrastructure · LLM agents · Azure AI Foundry</p>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"
+      data-say="I work in five steps. Find the problem with the business team. Design how the agent signs in, what it can reach, how it fails and what it costs. Build it with grounding and evaluations. Release it through a gated path. Then run it, with alerts, budgets and postmortems.">
+      <div class="mono">How I work</div>
+      <h2>Architecture first, then the agent</h2>
+      <ol class="flow">
+        <li><b>Problem</b>With the business team</li>
+        <li><b>Design</b>Sign-in, data, failure, cost</li>
+        <li><b>Agent</b>Prompts, grounding, evaluations</li>
+        <li><b>Release</b>Scanned image, gated, rollback</li>
+        <li><b>Run</b>Alerts, budgets, postmortems</li>
+      </ol>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"
+      data-say="Every AI platform I build has five layers. Business intent at the top. Then guardrails: identity, consent, approved tools and human approvals. Then orchestration, where agents plan but rules decide. Then models and data, kept private. And at the bottom, the platform: releases, alerts, budgets and rollback.">
+      <div class="mono">Architecture</div>
+      <h2>Five layers</h2>
+      <div class="grid2">
+        <div><b>1 · Business intent</b><br>The problem, its owner, how we measure it</div>
+        <div><b>2 · Guardrails</b><br>Identity, consent, approved tools, human approvals</div>
+        <div><b>3 · Orchestration</b><br>Agents plan and draft; rules decide; evaluations gate releases</div>
+        <div><b>4 · Models and data</b><br>Chosen deployments, retrieval, private endpoints, data region</div>
+        <div><b>5 · Platform and reliability</b><br>Build once, alerts and runbooks, budgets, kill switch, rollback</div>
+      </div>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"
+      data-say="Case study one. At P and G I was on a platform team whose fleet grew to more than 150 clusters. My part: I upgraded clusters by hand from version 1.14 to 1.25, always in the same order, then wrote runbooks that run that order. I also set up NVIDIA GPU node pools, using MIG for isolation and time-slicing for shared work.">
+      <div class="mono">Case study 1 · Procter &amp; Gamble</div>
+      <h2>Kubernetes and GPU fleet upgrades</h2>
+      <ol class="flow">
+        <li><b>Check</b>Add-ons support it</li>
+        <li><b>Control plane</b>One minor version</li>
+        <li><b>New nodes</b>New pool</li>
+        <li><b>Drain</b>Respect budgets</li>
+        <li><b>Verify</b>Health checks</li>
+        <li><b>Clean up</b>Remove old pool</li>
+      </ol>
+      <p style="margin-top:18px">Team: a fleet that grew to 150+ clusters. Me: hand upgrades v1.14 to v1.25, the runbooks, GPU node pools. <a href="case-studies/kubernetes-gpu-fleet-upgrades.html">Read the case study</a></p>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"
+      data-say="Case study two: secure delivery for AI workloads. One image is built once and scanned. The pipeline signs in with short-lived tokens, not stored secrets. Data stays behind private endpoints. Model and prompt changes must pass evaluations before release, and every agent has alerts, a budget and a kill switch.">
+      <div class="mono">Case study 2 · AT&amp;T and my own platforms</div>
+      <h2>Secure delivery for AI workloads</h2>
+      <ol class="flow">
+        <li><b>Build once</b>One image</li>
+        <li><b>Scan</b>Before it moves</li>
+        <li><b>No secrets</b>OIDC tokens</li>
+        <li><b>Evaluate</b>Models and prompts</li>
+        <li><b>Release</b>Same image</li>
+        <li><b>Run</b>Alerts, budget, rollback</li>
+      </ol>
+      <p style="margin-top:18px"><a href="case-studies/secure-delivery-ai-workloads.html">Read the case study</a></p>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"
+      data-say="Case study three uses a made-up learner. HKAIVERSE is a personalized AI education platform that I delivered with the Leanova OpEx Solutions team. Learner A takes a gap check, practises, gets AI feedback that is clearly labelled as advisory, and gets a next step. The AI teaches. A named person decides anything that counts as a credential.">
+      <div class="mono">Case study 3 · HKAIVERSE, with Leanova OpEx Solutions</div>
+      <h2>A personalized learning workflow <span class="label mock">Synthetic example</span></h2>
+      <ol class="flow">
+        <li><b>Gap check</b>Where to start</li>
+        <li class="ai"><b>Practice</b>With the AI</li>
+        <li class="ai"><b>AI feedback</b>Advisory</li>
+        <li class="ai"><b>Next step</b>Made for them</li>
+        <li class="human"><b>Person decides</b>Credentials</li>
+      </ol>
+      <p style="margin-top:18px">"Learner A" is invented; no real learner data. <a href="case-studies/hkaiverse-learning-workflow.html">Read the case study</a></p>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"
+      data-say="Where I've done it. Today I'm at AT and T as a client contractor, building AI agents with business teams and running their Azure platform. Before that, almost five years on P and G's Kubernetes platform team. Since May 2026 I've also been the architect for HKAIVERSE, with Leanova OpEx Solutions. Earlier I worked at Spirion, and as an intern at Cisco WebEx.">
+      <div class="mono">Experience</div>
+      <h2>Where I've done it</h2>
+      <ul>
+        <li><b>AT&amp;T</b> (client, through Tekinvaderz LLC) · GenAI SRE Infrastructure Engineer · 2025–present</li>
+        <li><b>Procter &amp; Gamble</b> (through Tekinvaderz LLC and LTIMindtree) · SRE / Kubernetes Platform Engineer · 2020–2025</li>
+        <li><b>HKAIVERSE and Leanova OpEx Solutions</b> · Freelance AI Solutions Architect, Business and Operations Lead · 2026–present</li>
+        <li><b>Spirion</b> · DevOps Engineer · 2019</li>
+        <li><b>Cisco WebEx</b> · Platform Engineer Intern · 2017–2018</li>
+      </ul>
+    </section>
+
+    <section class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"
+      data-say="I'm looking for AI platform, site reliability, forward deployed and solutions architect roles. I'm in Florida and open to relocating. Thanks for watching. You can reach me at hemanth k yadav zero seven at gmail dot com.">
+      <div class="mono">Let's talk</div>
+      <h2>AI platform, SRE, forward deployed and solutions architect roles</h2>
+      <p>Florida, open to relocation.</p>
+      <p><a href="mailto:hemanthkyadav07@gmail.com">hemanthkyadav07@gmail.com</a> · <a href="https://www.linkedin.com/in/hemanth-kumar-yadav-79078b1b2/">LinkedIn</a> · <a href="index.html#resume">Resume</a></p>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div class="group">
+      <button type="button" data-prev aria-label="Previous slide">← Prev</button>
+      <button type="button" data-next aria-label="Next slide">Next →</button>
+    </div>
+    <span class="counter" data-counter aria-live="polite">Slide 1 of 8</span>
+    <div class="group">
+      <button type="button" data-play aria-pressed="false">Play narration</button>
+    </div>
+  </div>
+  <div class="captions" data-captions aria-live="off"><span class="mono">Captions</span><span data-cap-text></span></div>
+  <p class="hint">Use the left and right arrow keys to move between slides. Narration uses your browser's own voice; captions are always shown. <span data-voice-note></span></p>
+</main>
+<script src="assets/nav.js"></script>
+<script src="assets/present.js"></script>
+</body>
+</html>
